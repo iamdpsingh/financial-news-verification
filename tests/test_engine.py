@@ -42,3 +42,11 @@ def test_bad_provenance(example, mutation):
         example["evidence"][0]["claim_id"] = "unknown"
     with pytest.raises(ValueError):
         analyze(example)
+
+
+def test_complete_number_tokens_not_numeric_substrings(example):
+    example["evidence"][0]["value"] = "1"
+    with pytest.raises(ValueError):
+        analyze(example)
+    example["evidence"][0]["value"] = "1e1"
+    assert analyze(example)["claims"][0]["status"] == "corroborated_reports"

@@ -1,5 +1,7 @@
 """Human-annotated numeric claims with exact quotation spans and independent origins."""
 
+import re
+
 from .common import digest, integer, num, obj, precision, rows, stamp, text
 
 
@@ -50,7 +52,13 @@ def analyze(request):
         if (
             end <= start
             or source["body"][start:end] != item["quote"]
-            or str(item["value"]) not in item["quote"]
+            or not any(
+                num(match.group()) == value
+                for match in re.finditer(
+                    r"(?<![\w.])[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?(?![\w.])",
+                    item["quote"],
+                )
+            )
         ):
             raise ValueError("Unsupported evidence quotation/value annotation")
         supports = value == num(claims[item["claim_id"]]["value"])
