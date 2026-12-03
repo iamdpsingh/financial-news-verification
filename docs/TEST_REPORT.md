@@ -1,14 +1,14 @@
 # Verification — local v0.1, 2026-12-03
 
-Tested source: `e536cb20ccf6a02eda2db4ae4f60b8f0d12c7dfb`. Subsequent evidence/CI-only commits do not change runtime source, tests or dependencies. [Acceptance gate](ACCEPTANCE.md) and [specification](SPECIFICATION.md) define this bounded release.
+Tested source: `d19d2d4e767c6e7fffaf03d30179a41f339e1570`. Subsequent evidence/CI-only commits do not change runtime source, tests or dependencies. [Acceptance gate](ACCEPTANCE.md) and [specification](SPECIFICATION.md) define this bounded release.
 
 | Check | Observed result |
 | --- | --- |
-| Unit/contract tests | 10 passed |
+| Unit/contract tests | 11 passed |
 | Statement coverage | 100.00% (required ≥90%) |
 | Locked Ruff lint/format | Passed |
 | Actual installed CLI smoke | Passed |
-| 100 synthetic operations | 6.377 ms / 10000 ms budget |
+| 100 synthetic operations | 2.273 ms / 10000 ms budget |
 | Resolved dependency audit | No known vulnerabilities reported at verification time |
 | Source/wheel builds | Passed; MIT license file/expression and owner metadata verified |
 
